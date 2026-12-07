@@ -35,12 +35,18 @@ To run the automated tests:
 python -m unittest discover -s tests -v
 ```
 
-## Synthetic Data Generation
+## Synthetic Data Generator
 - Synthetic data is used to test the analyzer and verify the correctness of its calculations.
 - The generated dataset is entirely synthetic and does not represent actual robot performance.
 - The code generates 999 records of synthetic data using a fixed random seed for nine simulated robots.
 - Generated .csv file contains Event ID, Timestamp, Robot's ID, Confidence, Harvesting success status (true or false) and Duration (in ms)
 - The generator simulates the outcome of each harvesting attempt based on the confidence score.
+
+To regenerate the synthetic dataset, run:
+
+```bash
+python scripts/csv_generator.py
+```
 
 ## Input Data
 - The program reads telemetry records from `data/harvest_log.csv`.
@@ -72,11 +78,12 @@ harvest-telemetry-analyzer/
 ├── src/
 │   ├── analyzer.py             # CSV loading and analytics
 │   └── reporter.py             # JSON report export
-├── outputs/
+├── outputs/                    # Generated folder
 │   └── report.json
 ├── tests/
 │   └── test_analyzer.py
 ├── main.py                     # Main program
+├── .gitignore
 └── README.md
 ```
 
